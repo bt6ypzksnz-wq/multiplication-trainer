@@ -17,7 +17,7 @@ jobs:
       - name: Install PyInstaller
         run: pip install pyinstaller
 
-      -       - name: Build EXE with Tcl/Tk
+      - name: Build EXE with Tcl/Tk
         run: |
           pyinstaller --onefile --windowed ^
           --add-data "C:\hostedtoolcache\windows\Python\3.8.10\x86\tcl\tcl8.6;tcl\tcl8.6" ^
