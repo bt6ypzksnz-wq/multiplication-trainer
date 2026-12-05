@@ -17,20 +17,12 @@ jobs:
       - name: Install PyInstaller
         run: pip install pyinstaller
 
-      - name: Build EXE with Tcl/Tk and VC Runtime
+      - name: Build EXE (Folder Mode)
         run: |
-          $pythonPath = (Get-Command python).Source | Split-Path
-          pyinstaller --onefile --windowed `
-          --add-binary "$pythonPath\tcl\tcl8.6\tcl86t.dll;." `
-          --add-binary "$pythonPath\tcl\tk8.6\tk86t.dll;." `
-          --add-data "$pythonPath\tcl\tcl8.6;tcl\tcl8.6" `
-          --add-data "$pythonPath\tcl\tk8.6;tcl\tk8.6" `
-          --add-binary "$pythonPath\vcruntime140.dll;." `
-          --name Multiplication multiplication.py
-        shell: pwsh
+          pyinstaller --windowed --collect-all tkinter --name Multiplication multiplication.py
 
       - name: Upload EXE
         uses: actions/upload-artifact@v4
         with:
-          name: Multiplication-Windows32
-          path: dist/Multiplication.exe
+          name: Multiplication-Windows32-Folder
+          path: dist/Multiplication/
