@@ -17,12 +17,15 @@ jobs:
       - name: Install PyInstaller
         run: pip install pyinstaller
 
-      - name: Build EXE with Tcl/Tk
+      - name: Build EXE with Tcl/Tk and VC Runtime
         run: |
           $pythonPath = (Get-Command python).Source | Split-Path
           pyinstaller --onefile --windowed `
-          --add-data "$pythonPath\tcl\tcl8.6;tcl" `
-          --add-data "$pythonPath\tcl\tk8.6;tk" `
+          --add-binary "$pythonPath\tcl\tcl8.6\tcl86t.dll;." `
+          --add-binary "$pythonPath\tcl\tk8.6\tk86t.dll;." `
+          --add-data "$pythonPath\tcl\tcl8.6;tcl\tcl8.6" `
+          --add-data "$pythonPath\tcl\tk8.6;tcl\tk8.6" `
+          --add-binary "$pythonPath\vcruntime140.dll;." `
           --name Multiplication multiplication.py
         shell: pwsh
 
